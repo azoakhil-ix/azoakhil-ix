@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="64" viewBox="0 0 860 64" font-family="Menlo,Consolas,monospace" fill="#deede5" font-size="18">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 52" width="860" height="52" font-family="Liberation Mono, Courier New, Courier, monospace" font-size="18" fill="#c3e6c6">
 <title>Rev’s Day Off on Devpost</title>
-<rect width="860" height="64" rx="12" fill="#09150e"/>
-<text x="28" y="40" fill="#a0c4aa">└─ Rev’s Day Off</text>
-<text x="828" y="40" text-anchor="end" fill="#40df59">View on Devpost ↗</text>
+<rect width="860" height="52" fill="#071109"/>
+<text x="24" y="33">  Best Aggie Hack, HowdyHack 2026</text>
+<text x="836" y="33" text-anchor="end" fill="#72eb86">[ devpost ]</text>
 </svg>

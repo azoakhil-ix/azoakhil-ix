@@ -1,10 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="155" viewBox="0 0 860 155" font-family="Menlo,Consolas,monospace" fill="#deede5" font-size="18">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 116" width="860" height="116" font-family="Liberation Mono, Courier New, Courier, monospace" font-size="18" fill="#c3e6c6">
 <title>Highlights</title>
-<rect width="860" height="155" rx="12" fill="#09150e"/>
-<text x="28" y="40" fill="#40df59">$ cat highlights.txt</text>
-<g fill="#57e975" font-weight="bold">
-<text x="28" y="85">2nd place</text>
-<text x="28" y="125">4.0/4.0 GPA</text></g>
-<text x="206" y="85">Fall 2026 RTX Ignite Design Challenge</text>
-<text x="206" y="125">First semester at Texas A&amp;M University</text>
+<rect width="860" height="116" fill="#071109"/>
+<text x="24" y="32" fill="#72eb86">akhil@linux:~$ cat highlights.txt</text>
+<text x="24" y="66">2nd place</text><text x="188" y="66">Fall 2026 RTX Ignite Design Challenge</text>
+<text x="24" y="94">4.0/4.0</text><text x="188" y="94">First-semester GPA at Texas A&amp;M</text>
 </svg>

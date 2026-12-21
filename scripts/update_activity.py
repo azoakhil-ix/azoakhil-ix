@@ -12,7 +12,7 @@ from xml.etree import ElementTree
 USER = "azoakhil-ix"
 DEST = Path(__file__).resolve().parents[1] / "assets/activity.svg"
 API = "https://api.github.com"
-FONT = "ui-monospace, SFMono-Regular, Consolas, monospace"
+FONT = "Liberation Mono, Courier New, Courier, monospace"
 COLORS = ["#132d1d", "#09552d", "#08793a", "#20ad48", "#40df59"]
 LANG_COLORS = ["#40df59", "#20ad48", "#08793a", "#a3ee97", "#648e75"]
 
@@ -65,7 +65,7 @@ def contribution_calendar(token):
     return result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
-def svg_text(x, y, value, size=13, color="#deede5", weight="400", anchor="start"):
+def svg_text(x, y, value, size=13, color="#c3e6c6", weight="400", anchor="start"):
     return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
             f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
@@ -83,34 +83,23 @@ def render(repo_count, languages, calendar):
         streak = streak + 1 if count else 0
         longest = max(longest, streak)
 
-    green, muted = "#40df59", "#a0c4aa"
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="716" viewBox="0 0 860 716" font-family="{FONT}">',
+    green, muted = "#72eb86", "#a0c4aa"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="598" viewBox="0 0 860 598" font-family="{FONT}">',
            f'<title>About Akhil · {total} contributions in the past year</title>',
-           '<rect width="860" height="716" rx="12" fill="#061009"/>']
+           '<rect width="860" height="598" rx="0" fill="#071109"/>']
 
     def box(x, y, w, h, color, radius=2):
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}"/>')
 
-    def panel(x, y, width, height, title):
-        box(x, y, width, height, "#09150e", 12)
-        for i in range(6):
-            box(x+24+i%3*7, y+24+i//3*7, 5, 5, COLORS[i%3+2], 1)
-        out.append(svg_text(x+54, y+37, title, 18, "#effff3", "700"))
+    def heading(x, y, title):
+        out.append(svg_text(x, y, title, 18, green))
 
-    panel(0, 0, 860, 224, "About")
-    out.append(svg_text(124, 37, "$ git log --graph --oneline", 15, muted))
-    box(40, 73, 3, 116, "#218938")
-    rows = [("HEAD", "Computer Science at Texas A&M · Class of 2030"),
-            ("focus", "I want to make computing faster, leaner and more secure."),
-            ("stack", "C++ · Python · Linux · Git"),
-            ("streak", f"{longest} consecutive contribution days · past year")]
-    for i, (label, value) in enumerate(rows):
-        y = 80 + i*37
-        box(35, y-12, 13, 13, green)
-        out.extend([svg_text(68, y, label, 16, green), svg_text(158, y, value, 16)])
+    heading(24, 33, "akhil@linux:~$ cat about.txt")
+    out.append(svg_text(24, 67, "I want to make computing faster, more efficient and more secure.", 18))
+    out.append(svg_text(24, 98, "I work with C++, Python, Linux and Git.", 18))
 
-    panel(0, 242, 416, 258, "Stats")
-    out.append(svg_text(136, 279, "past year · log scale", 13, muted))
+    heading(24, 161, "activity")
+    out.append(svg_text(136, 161, "past year / log scale", 15, muted))
     stats = [("Total", total), ("Days", sum(map(bool, counts))),
              ("Peak/day", max(counts)), ("Streak", longest), ("Repos", repo_count)]
     scale = max(1, max(log1p(n) for _, n in stats))
@@ -119,12 +108,12 @@ def render(repo_count, languages, calendar):
         bars = max(int(bool(n)), round(10*log1p(n)/scale))
         for j in range(bars):
             for k in range(3):
-                box(x-17+k*12, 444-j*13, 10, 11, COLORS[1+j//3])
-        out.extend([svg_text(x, 445-bars*13, n, 17, anchor="middle"),
-                    svg_text(x, 480, label, 13, muted, anchor="middle")])
+                box(x-17+k*12, 326-j*13, 10, 11, COLORS[1+j//3])
+        out.extend([svg_text(x, 327-bars*13, n, 17, anchor="middle"),
+                    svg_text(x, 362, label, 15, muted, anchor="middle")])
 
-    panel(432, 242, 428, 258, "Languages")
-    out.append(svg_text(607, 279, "by source bytes", 14, muted))
+    heading(455, 161, "languages")
+    out.append(svg_text(607, 161, "by source bytes", 15, muted))
     size = sum(languages.values())
     if size:
         groups = languages.most_common(4)
@@ -137,31 +126,31 @@ def render(repo_count, languages, calendar):
             end = round(100*cumulative/size)
             color = LANG_COLORS[i]
             for cell in range(start, end):
-                box(455+cell%10*16, 305+cell//10*16, 14, 14, color)
+                box(455+cell%10*16, 187+cell//10*16, 14, 14, color)
             start = end
-            y = 321+32*i
+            y = 203+32*i
             box(636, y-12, 12, 12, color)
-            label = name if len(name) <= 13 else name[:12] + "…"
-            out.extend([svg_text(657, y, label, 14),
-                        svg_text(840, y, f"{100*n/size:.1f}%", 14, anchor="end")])
-        out.append(svg_text(455, 486, "1 square ≈ 1%", 13, muted))
+            label = name if len(name) <= 11 else name[:10] + "…"
+            out.extend([svg_text(657, y, label, 16),
+                        svg_text(840, y, f"{100*n/size:.1f}%", 16, anchor="end")])
+        out.append(svg_text(455, 368, "1 square ≈ 1%", 13, muted))
     else:
-        out.append(svg_text(455, 339, "No language data available", 15, muted))
+        out.append(svg_text(455, 221, "No language data available", 15, muted))
 
-    panel(0, 518, 860, 198, "Contributions")
-    out.append(svg_text(836, 555, f"{total} contributions · past year", 15, muted, anchor="end"))
+    heading(24, 437, "contributions")
+    out.append(svg_text(836, 437, f"{total} contributions · past year", 15, muted, anchor="end"))
     levels = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
     for w, week in enumerate(weeks):
         for day in week["contributionDays"]:
-            x, y = 24+15*w, 574+15*day["weekday"]
+            x, y = 24+15*w, 456+15*day["weekday"]
             color = COLORS[levels.index(day["contributionLevel"])]
             title = escape(f"{day['date']}: {day['contributionCount']} contributions")
             out.append(f'<rect x="{x}" y="{y}" width="13" height="13" rx="2" fill="{color}"><title>{title}</title></rect>')
-    out.append(svg_text(24, 700, "Updated " + datetime.now(timezone.utc).date().isoformat() + " UTC", 13, muted))
-    out.append(svg_text(668, 700, "Less", 13, muted))
+    out.append(svg_text(24, 582, "Updated " + datetime.now(timezone.utc).date().isoformat() + " UTC", 13, muted))
+    out.append(svg_text(668, 582, "Less", 13, muted))
     for i, color in enumerate(COLORS):
-        box(710+17*i, 688, 13, 13, color)
-    out.append(svg_text(836, 700, "More", 13, muted, anchor="end"))
+        box(710+17*i, 570, 13, 13, color)
+    out.append(svg_text(836, 582, "More", 13, muted, anchor="end"))
     return "\n".join(out + ["</svg>", ""])
 
 

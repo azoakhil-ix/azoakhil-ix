@@ -1,4 +1,5 @@
 """Generate an SVG from public GitHub API data. No third-party dependencies."""
+from base64 import b64encode
 from collections import Counter
 from datetime import datetime, timezone
 from html import escape
@@ -12,9 +13,18 @@ from xml.etree import ElementTree
 USER = "azoakhil-ix"
 DEST = Path(__file__).resolve().parents[1] / "assets/activity.svg"
 API = "https://api.github.com"
-FONT = "Liberation Mono, Courier New, Courier, monospace"
+FONT = "VT323, Liberation Mono, Courier New, Courier, monospace"
 COLORS = ["#132d1d", "#09552d", "#08793a", "#20ad48", "#40df59"]
 LANG_COLORS = ["#40df59", "#20ad48", "#08793a", "#a3ee97", "#648e75"]
+
+
+def terminal_style():
+    # GitHub displays SVGs as images, so external font requests cannot be relied on.
+    font = Path(__file__).resolve().parents[1] / "assets/fonts/VT323.woff"
+    data = b64encode(font.read_bytes()).decode("ascii")
+    return ('<style>@font-face{font-family:VT323;size-adjust:140%;'
+            f'src:url(data:font/woff;base64,{data}) format("woff")}}'
+            'text{font-weight:400}</style>')
 
 
 def request(path, *, token=None, payload=None):
@@ -85,6 +95,7 @@ def render(repo_count, languages, calendar):
 
     green, muted = "#72eb86", "#a0c4aa"
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="598" viewBox="0 0 860 598" font-family="{FONT}">',
+           terminal_style(),
            f'<title>About Akhil · {total} contributions in the past year</title>',
            '<rect width="860" height="598" rx="0" fill="#071109"/>']
 

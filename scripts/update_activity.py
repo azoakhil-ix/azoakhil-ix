@@ -85,7 +85,8 @@ def render(repo_count, languages, calendar):
 
     green, muted = "#40df59", "#a0c4aa"
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="716" viewBox="0 0 860 716" font-family="{FONT}">',
-           f'<title>About Akhil · {total} contributions in the past year</title>']
+           f'<title>About Akhil · {total} contributions in the past year</title>',
+           '<rect width="860" height="716" rx="12" fill="#061009"/>']
 
     def box(x, y, w, h, color, radius=2):
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}"/>')
@@ -100,7 +101,7 @@ def render(repo_count, languages, calendar):
     out.append(svg_text(124, 37, "$ git log --graph --oneline", 15, muted))
     box(40, 73, 3, 116, "#218938")
     rows = [("HEAD", "Computer Science at Texas A&M · Class of 2030"),
-            ("focus", "High-performance computing, cybersecurity and ML"),
+            ("focus", "I want to make computing faster, leaner and more secure."),
             ("stack", "C++ · Python · Linux · Git"),
             ("streak", f"{longest} consecutive contribution days · past year")]
     for i, (label, value) in enumerate(rows):

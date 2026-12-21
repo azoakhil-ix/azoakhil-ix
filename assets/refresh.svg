@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="99" viewBox="0 0 860 99" font-family="Menlo,Consolas,monospace" fill="#deede5" font-size="18">
+<title>Daily activity workflow</title>
+<rect width="860" height="99" rx="12" fill="#09150e"/>
+<text x="28" y="29" font-size="15" fill="#a0c4aa">Past year · Contributions, active days, peak daily count and longest streak</text>
+<text x="28" y="56" font-size="15" fill="#a0c4aa">Repos and language bytes · Public repositories excluding forks and this profile</text>
+<text x="28" y="83" font-size="15" fill="#40df59">Daily refresh · GitHub Actions ↗</text>
+</svg>

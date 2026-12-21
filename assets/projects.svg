@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="205" viewBox="0 0 860 205" font-family="Menlo,Consolas,monospace" fill="#deede5" font-size="18">
+<title>Selected projects · Play Rev’s Day Off</title>
+<rect width="860" height="205" rx="12" fill="#09150e"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {animation: trace 5s linear infinite}
+}
+@keyframes trace {to {stroke-dashoffset:-320}}
+</style>
+<text x="28" y="41" fill="#40df59">$ ls ~/projects</text>
+<g fill="none" stroke-width="4">
+<path id="line" d="M567 34h65v-12h32v24h48V34h106" stroke="#145331"/>
+<use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#line" class="pulse" stroke="#40df59" stroke-dasharray="24 296"/>
+</g>
+<text x="28" y="91" font-weight="bold" font-size="26" fill="#effff3">Rev’s Day Off</text>
+<text x="28" y="130">A retro multiplayer RPG we built at HowdyHack 2026.</text>
+<text x="28" y="171" fill="#a0d8ae">Best Aggie Hack · HowdyHack 2026</text>
+<rect x="659" y="119" width="169" height="53" rx="6" fill="#40df59"/>
+<text x="744" y="152" text-anchor="middle" font-weight="bold" fill="#061009">▶ Play game</text>
+</svg>

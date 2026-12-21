@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="716" viewBox="0 0 860 716" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
 <title>About Akhil · 55 contributions in the past year</title>
+<rect width="860" height="716" rx="12" fill="#061009"/>
 <rect x="0" y="0" width="860" height="224" rx="12" fill="#09150e"/>
 <rect x="24" y="24" width="5" height="5" rx="1" fill="#08793a"/>
 <rect x="31" y="24" width="5" height="5" rx="1" fill="#20ad48"/>
@@ -15,7 +16,7 @@
 <text x="158" y="80" font-size="16" fill="#deede5" font-weight="400" text-anchor="start">Computer Science at Texas A&amp;M · Class of 2030</text>
 <rect x="35" y="105" width="13" height="13" rx="2" fill="#40df59"/>
 <text x="68" y="117" font-size="16" fill="#40df59" font-weight="400" text-anchor="start">focus</text>
-<text x="158" y="117" font-size="16" fill="#deede5" font-weight="400" text-anchor="start">High-performance computing, cybersecurity and ML</text>
+<text x="158" y="117" font-size="16" fill="#deede5" font-weight="400" text-anchor="start">I want to make computing faster, leaner and more secure.</text>
 <rect x="35" y="142" width="13" height="13" rx="2" fill="#40df59"/>
 <text x="68" y="154" font-size="16" fill="#40df59" font-weight="400" text-anchor="start">stack</text>
 <text x="158" y="154" font-size="16" fill="#deede5" font-weight="400" text-anchor="start">C++ · Python · Linux · Git</text>

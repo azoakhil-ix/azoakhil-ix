@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 278" width="860" height="278" font-family="Menlo,Consolas,monospace">
 <title>Akhil Azemkouo | Computer Science</title>
 <rect width="860" height="278" rx="12" fill="#09150e"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .cursor {animation: blink 1.3s steps(1) infinite}
+  .scan {animation: scan 6s ease-in-out infinite}
+}
+@keyframes blink {55% {opacity:0}}
+@keyframes scan {
+  0%, 65%, 100% {opacity:0}
+  0% {transform:translateY(0)}
+  12%, 48% {opacity:.42}
+  65%, 100% {transform:translateY(234px)}
+}
+</style>
 <defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#48ef65"/><stop offset="1" stop-color="#087839"/></linearGradient>
 <pattern id="pixels" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="7.5" height="7.5" rx="1" fill="white"/></pattern>
-<mask id="grid"><rect width="270" height="270" fill="url(#pixels)"/></mask></defs>
+<mask id="grid"><rect width="243" height="243" fill="url(#pixels)"/></mask></defs>
 <g transform="translate(18 18)" mask="url(#grid)">
 <rect width="243" height="243" fill="#10261a"/>
 <path fill="url(#fade)" d="M0 243V207L45 180L26 144L45 81L90 27L144 18L189 63L207 135L189 171L243 198V243Z"/>
@@ -11,8 +24,10 @@
 <path fill="#09150e" d="M63 144L81 90L144 54L180 90V144L144 189H108Z"/>
 <path stroke="#44ef64" stroke-width="10" fill="none" d="M99 108l18 18 -18 18M135 144h27"/>
 <path fill="#103d25" d="M54 243L81 189L126 216L171 189L198 243Z"/>
+<rect class="scan" width="243" height="9" fill="#98ffae" opacity="0"/>
 </g>
 <text x="301" y="52" fill="#a0c4aa" font-size="15">~/azoakhil-ix $ whoami</text>
+<rect class="cursor" x="514" y="39" width="9" height="16" fill="#40df59"/>
 <g fill="#40df59">
 <circle cx="308.4" cy="76.0" r="2.7"/>
 <circle cx="314.9" cy="76.0" r="2.7"/>

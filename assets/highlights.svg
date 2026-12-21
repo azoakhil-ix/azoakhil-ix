@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="155" viewBox="0 0 860 155" font-family="Menlo,Consolas,monospace" fill="#deede5" font-size="18">
+<title>Highlights</title>
+<rect width="860" height="155" rx="12" fill="#09150e"/>
+<text x="28" y="40" fill="#40df59">$ cat highlights.txt</text>
+<g fill="#57e975" font-weight="bold">
+<text x="28" y="85">2nd place</text>
+<text x="28" y="125">4.0/4.0 GPA</text></g>
+<text x="206" y="85">Fall 2026 RTX Ignite Design Challenge</text>
+<text x="206" y="125">First semester at Texas A&amp;M University</text>
+</svg>

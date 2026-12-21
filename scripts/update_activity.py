@@ -13,8 +13,8 @@ USER = "azoakhil-ix"
 DEST = Path(__file__).resolve().parents[1] / "assets/activity.svg"
 API = "https://api.github.com"
 FONT = "ui-monospace, SFMono-Regular, Consolas, monospace"
-COLORS = ["#243d35", "#1e654b", "#258c60", "#34bc7d", "#63efa9"]
-LANG_COLORS = ["#63efa9", "#73d3e9", "#e6c47c", "#c6a2ee", "#8bb3a0"]
+COLORS = ["#132d1d", "#09552d", "#08793a", "#20ad48", "#40df59"]
+LANG_COLORS = ["#40df59", "#20ad48", "#08793a", "#a3ee97", "#648e75"]
 
 
 def request(path, *, token=None, payload=None):
@@ -71,59 +71,97 @@ def svg_text(x, y, value, size=13, color="#deede5", weight="400", anchor="start"
 
 
 def render(repo_count, languages, calendar):
-    height = 278 if calendar else 232
-    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="{height}" viewBox="0 0 860 {height}" role="img" aria-labelledby="t d">',
-             '<title id="t">GitHub statistics</title>',
-             '<desc id="d">Public non-fork repository language breakdown and GitHub contribution calendar where available.</desc>',
-             f'<rect x="1" y="1" width="858" height="{height-2}" rx="15" fill="#101b19" stroke="#2c4a41"/>',
-             f'<g font-family="{FONT}">',
-             svg_text(24, 34, "Public repository languages", 17, "#63efa9", "700"),
-             svg_text(836, 34, f"{repo_count} repositories", 14, "#a1bcb6", anchor="end"),
-             svg_text(24, 52, "By source bytes · owned, non-fork repositories · excludes this profile", 13, "#a1bcb6")]
-    total = sum(languages.values())
-    if total:
-        top = languages.most_common(4)
-        other = total - sum(n for _, n in top)
-        if other:
-            top.append(("Other", other))
-        x = 24.0
-        for i, (lang, n) in enumerate(top):
-            width = 812 * n / total
+    from math import log1p
+
+    weeks = calendar["weeks"]
+    counts = [day["contributionCount"] for week in weeks for day in week["contributionDays"]]
+    total = calendar["totalContributions"]
+    if not counts or sum(counts) != total:
+        raise ValueError("Incomplete contribution calendar")
+    streak = longest = 0
+    for count in counts:
+        streak = streak + 1 if count else 0
+        longest = max(longest, streak)
+
+    green, muted = "#40df59", "#a0c4aa"
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="860" height="716" viewBox="0 0 860 716" font-family="{FONT}">',
+           f'<title>About Akhil · {total} contributions in the past year</title>']
+
+    def box(x, y, w, h, color, radius=2):
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}"/>')
+
+    def panel(x, y, width, height, title):
+        box(x, y, width, height, "#09150e", 12)
+        for i in range(6):
+            box(x+24+i%3*7, y+24+i//3*7, 5, 5, COLORS[i%3+2], 1)
+        out.append(svg_text(x+54, y+37, title, 18, "#effff3", "700"))
+
+    panel(0, 0, 860, 224, "About")
+    out.append(svg_text(124, 37, "$ git log --graph --oneline", 15, muted))
+    box(40, 73, 3, 116, "#218938")
+    rows = [("HEAD", "Computer Science at Texas A&M · Class of 2030"),
+            ("focus", "High-performance computing, cybersecurity and ML"),
+            ("stack", "C++ · Python · Linux · Git"),
+            ("streak", f"{longest} consecutive contribution days · past year")]
+    for i, (label, value) in enumerate(rows):
+        y = 80 + i*37
+        box(35, y-12, 13, 13, green)
+        out.extend([svg_text(68, y, label, 16, green), svg_text(158, y, value, 16)])
+
+    panel(0, 242, 416, 258, "Stats")
+    out.append(svg_text(136, 279, "past year · log scale", 13, muted))
+    stats = [("Total", total), ("Days", sum(map(bool, counts))),
+             ("Peak/day", max(counts)), ("Streak", longest), ("Repos", repo_count)]
+    scale = max(1, max(log1p(n) for _, n in stats))
+    for i, (label, n) in enumerate(stats):
+        x = 49 + 79*i
+        bars = max(int(bool(n)), round(10*log1p(n)/scale))
+        for j in range(bars):
+            for k in range(3):
+                box(x-17+k*12, 444-j*13, 10, 11, COLORS[1+j//3])
+        out.extend([svg_text(x, 445-bars*13, n, 17, anchor="middle"),
+                    svg_text(x, 480, label, 13, muted, anchor="middle")])
+
+    panel(432, 242, 428, 258, "Languages")
+    out.append(svg_text(607, 279, "by source bytes", 14, muted))
+    size = sum(languages.values())
+    if size:
+        groups = languages.most_common(4)
+        remainder = size - sum(n for _, n in groups)
+        if remainder:
+            groups.append(("Other", remainder))
+        start = cumulative = 0
+        for i, (name, n) in enumerate(groups):
+            cumulative += n
+            end = round(100*cumulative/size)
             color = LANG_COLORS[i]
-            parts.append(f'<rect x="{x:.2f}" y="66" width="{width:.2f}" height="12" fill="{color}"/>')
-            x += width
-        for i, (lang, n) in enumerate(top):
-            x = 24 + 162 * i
-            label = lang if len(lang) <= 16 else lang[:15] + "…"
-            parts.extend([f'<circle cx="{x+4}" cy="95" r="4" fill="{LANG_COLORS[i]}"/>',
-                          svg_text(x+15, 99, label, 13),
-                          svg_text(x+15, 115, f"{100*n/total:.1f}%", 13, "#a1bcb6")])
+            for cell in range(start, end):
+                box(455+cell%10*16, 305+cell//10*16, 14, 14, color)
+            start = end
+            y = 321+32*i
+            box(636, y-12, 12, 12, color)
+            label = name if len(name) <= 13 else name[:12] + "…"
+            out.extend([svg_text(657, y, label, 14),
+                        svg_text(840, y, f"{100*n/size:.1f}%", 14, anchor="end")])
+        out.append(svg_text(455, 486, "1 square ≈ 1%", 13, muted))
     else:
-        parts.append(svg_text(24, 86, "No language data reported by GitHub.", 13, "#8aaba1"))
-    parts.append('<path d="M24 134H836" stroke="#2c4a41"/>')
-    parts.append(svg_text(24, 160, "Contribution activity", 17, "#63efa9", "700"))
-    if calendar:
-        parts.append(svg_text(836, 160, f"{calendar['totalContributions']} contributions · past year", 14, "#a1bcb6", anchor="end"))
-        weeks = calendar["weeks"]
-        level = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2,
-                 "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-        for w, week in enumerate(weeks[-54:]):
-            for day in week["contributionDays"]:
-                x = 24 + 15 * w
-                y = 176 + 11 * int(day["weekday"])
-                color = COLORS[level[day["contributionLevel"]]]
-                title = escape(f"{day['date']}: {day['contributionCount']} contributions")
-                parts.append(f'<rect x="{x}" y="{y}" width="12" height="8" rx="2" fill="{color}"><title>{title}</title></rect>')
-        parts.append(svg_text(24, 263, "Updated " + datetime.now(timezone.utc).date().isoformat() + " UTC", 10, "#8aaba1"))
-        parts.append(svg_text(696, 263, "Less", 10, "#8aaba1"))
-        for i, color in enumerate(COLORS):
-            parts.append(f'<rect x="{730+12*i}" y="254" width="9" height="9" rx="1" fill="{color}"/>')
-        parts.append(svg_text(836, 263, "More", 10, "#8aaba1", anchor="end"))
-    else:
-        parts.extend([svg_text(24, 184, "See my GitHub profile for the contribution calendar.", 14, "#a1bcb6"),
-                      svg_text(24, 211, "Languages updated " + datetime.now(timezone.utc).date().isoformat() + " UTC", 10, "#8aaba1")])
-    parts.append("</g></svg>")
-    return "\n".join(parts) + "\n"
+        out.append(svg_text(455, 339, "No language data available", 15, muted))
+
+    panel(0, 518, 860, 198, "Contributions")
+    out.append(svg_text(836, 555, f"{total} contributions · past year", 15, muted, anchor="end"))
+    levels = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+    for w, week in enumerate(weeks):
+        for day in week["contributionDays"]:
+            x, y = 24+15*w, 574+15*day["weekday"]
+            color = COLORS[levels.index(day["contributionLevel"])]
+            title = escape(f"{day['date']}: {day['contributionCount']} contributions")
+            out.append(f'<rect x="{x}" y="{y}" width="13" height="13" rx="2" fill="{color}"><title>{title}</title></rect>')
+    out.append(svg_text(24, 700, "Updated " + datetime.now(timezone.utc).date().isoformat() + " UTC", 13, muted))
+    out.append(svg_text(668, 700, "Less", 13, muted))
+    for i, color in enumerate(COLORS):
+        box(710+17*i, 688, 13, 13, color)
+    out.append(svg_text(836, 700, "More", 13, muted, anchor="end"))
+    return "\n".join(out + ["</svg>", ""])
 
 
 def main():

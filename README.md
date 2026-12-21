@@ -1,12 +1,10 @@
 <img src="assets/banner.svg" width="100%" alt="Akhil Azemkouo — High-performance computing, cybersecurity, and machine learning">
 
-## About me
+<img src="assets/activity.svg" width="100%" alt="About Akhil, GitHub statistics, language shares by source bytes and contribution heatmap">
 
-I'm Akhil, a Computer Science student at **Texas A&M University** expecting to graduate in **May 2030**. I'm interested in how to make programs run faster, use fewer resources, and stay secure. I’m especially curious about how those goals intersect in machine learning.
+I'm Akhil, a Computer Science student at **Texas A&M University** expecting to graduate in **May 2030**. I’m interested in making computing faster, more efficient, and more secure, especially in machine learning.
 
-**Languages** · `C++` `Python`<br>
-**Tools** · `Linux` `Git`<br>
-[Connect with me on LinkedIn](https://www.linkedin.com/in/akhilazemkouo/)
+`C++` `Python` `Linux` `Git` · [LinkedIn](https://www.linkedin.com/in/akhilazemkouo/)
 
 ## Selected projects
 
@@ -23,8 +21,6 @@ My robotics programming work in C++.
 - **2nd place** at the Fall 2026 RTX Ignite Design Challenge
 - **4.0/4.0 GPA** in my first semester at Texas A&M
 
-## GitHub activity
+---
 
-[![Repository language distribution and GitHub contribution activity](assets/activity.svg)](https://github.com/azoakhil-ix?tab=repositories)
-
-Language shares are measured by bytes across my public repositories, excluding forks and this profile. The [daily workflow](.github/workflows/profile-activity.yml) refreshes the chart and GitHub contribution calendar.
+<sub>Stats show contributions, active days, peak daily contributions and longest streak over the past year. Repo count and language shares cover current public repositories excluding forks and this profile. [Daily refresh](.github/workflows/profile-activity.yml)</sub>

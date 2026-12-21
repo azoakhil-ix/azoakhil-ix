@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="116" viewBox="0 0 860 116" role="img" aria-labelledby="t d">
+<title id="t">GitHub activity</title><desc id="d">Waiting for the first automated refresh.</desc>
+<rect x="1" y="1" width="858" height="114" rx="15" fill="#101b19" stroke="#2c4a41"/>
+<g font-family="ui-monospace, Consolas, monospace">
+<text x="25" y="37" font-size="17" font-weight="700" fill="#62e4ac">GitHub activity</text>
+<text x="25" y="65" font-size="13" fill="#d6e7df">Awaiting the first data refresh.</text>
+<text x="25" y="88" font-size="12" fill="#8aaba1">GitHub's native contribution graph is available below.</text>
+</g></svg>

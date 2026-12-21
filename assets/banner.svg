@@ -14,11 +14,17 @@
   <path d="M634 114V91M735 120V90M784 161V185" opacity=".4"/>
 </g>
 <g fill="#57e2a4"><circle cx="617" cy="61" r="4"/><circle cx="700" cy="48" r="4"/><circle cx="807" cy="76" r="4"/><circle cx="676" cy="153" r="4"/><circle cx="828" cy="161" r="4"/></g>
+<g transform="translate(700 104)" stroke="#63efa9" fill="#102d26">
+  <path d="M-15 -38v76M0 -38v76M15 -38v76M-38 -15h76M-38 0h76M-38 15h76" stroke-width="3"/>
+  <rect x="-29" y="-29" width="58" height="58" rx="7"/>
+  <rect x="-21" y="-21" width="42" height="42" rx="3" stroke-opacity=".45"/>
+  <path d="M-13 -7l8 7 -8 7M0 8h13" fill="none" stroke-width="3"/>
+</g>
 <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace">
   <text x="31" y="38" font-size="14" fill="#8aaba1">~/azoakhil-ix <tspan fill="#63efae">$</tspan> whoami</text>
-  <text x="30" y="99" font-size="38" font-weight="700" fill="#ecf7f3">Akhil Azemkouo</text>
+  <text x="30" y="99" font-size="46" font-weight="700" fill="#ecf7f3">Akhil Azemkouo</text>
   <rect x="31" y="115" width="370" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="31" y="147" font-size="15" fill="#a1bcb6">Computer Science · Texas A&amp;M University · 2030</text>
-  <text x="31" y="181" font-size="14" fill="#62e4ac">High-Performance Computing / Security / ML</text>
+  <text x="31" y="147" font-size="15" fill="#a1bcb6">Computer Science · Texas A&amp;M University · May 2030</text>
+  <text x="31" y="185" font-size="14" textLength="530" lengthAdjust="spacingAndGlyphs" fill="#62e4ac">High-Performance Computing / Cybersecurity / Machine Learning</text>
 </g>
 </svg>

@@ -1,28 +1,30 @@
-<div align="center">
-  <img src="assets/banner.svg" alt="Akhil Azemkouo — Computer Science at Texas A&M University" width="100%"/>
-</div>
+<img src="assets/banner.svg" width="100%" alt="Akhil Azemkouo — High-performance computing, cybersecurity, and machine learning">
 
-I'm a Computer Science student at Texas A&M University. I'm interested in making computing faster, more efficient, and more secure, and in exploring the possibilities of machine learning.
+## About me
 
-### Technical interests
+I'm Akhil, a Computer Science student at **Texas A&M University** expecting to graduate in **May 2030**. I'm interested in how to make programs run faster, use fewer resources, and stay secure. I’m especially curious about how those goals intersect in machine learning.
 
-| High-performance computing | Cybersecurity | Machine learning |
-| :--- | :--- | :--- |
-| Systems programming, optimization and parallel computing | Software, systems and network security | Learning algorithms and efficient ML systems |
+**Languages** · `C++` `Python`<br>
+**Tools** · `Linux` `Git`<br>
+[Connect with me on LinkedIn](https://www.linkedin.com/in/akhilazemkouo/)
 
-**Tools I'm working with:** C++ · Python · Linux · Git
+## Selected projects
 
-### Selected work
+### Rev's Day Off
+A retro-style multiplayer RPG we built at HowdyHack 2026. The game won **Best Aggie Hack**.
 
-- [Rev's Day Off](https://devpost.com/software/rev-s-day-off) — Best Aggie Hack at HowdyHack 2026. [Play the game](https://revs-day-off.vercel.app).
-- [VEX Robotics](https://github.com/azoakhil-ix/VEX) — robotics programming in C++.
+[Play the game](https://revs-day-off.vercel.app) · [View on Devpost](https://devpost.com/software/rev-s-day-off)
 
-### GitHub activity
+### [VEX Robotics](https://github.com/azoakhil-ix/VEX)
+My robotics programming work in C++.
 
-![Public repository languages and contribution activity](assets/activity.svg)
+## Highlights
 
-<sub>Refreshes through GitHub Actions when enabled. Language distribution is measured by source bytes, not proficiency.</sub>
+- **2nd place** at the Fall 2026 RTX Ignite Design Challenge
+- **4.0/4.0 GPA** in my first semester at Texas A&M
 
----
+## GitHub activity
 
-[LinkedIn](https://www.linkedin.com/in/akhilazemkouo/) · [GitHub](https://github.com/azoakhil-ix)
+[![Repository language distribution and GitHub contribution activity](assets/activity.svg)](https://github.com/azoakhil-ix?tab=repositories)
+
+Language shares are measured by bytes across my public repositories, excluding forks and this profile. The [daily workflow](.github/workflows/profile-activity.yml) refreshes the chart and GitHub contribution calendar.

@@ -1,18 +1,9 @@
-# Install the profile
+# Maintaining the profile
 
-Target repository: https://github.com/azoakhil-ix/azoakhil-ix
+GitHub displays the root README on the profile when azoakhil-ix/azoakhil-ix is public. Keep both SVG files under assets so the relative image links resolve.
 
-Review the files before publishing. The banner is an original design.
+The first push of the workflow to main starts a refresh. With Actions enabled, Refresh profile activity also runs daily at 06:23 UTC and can be started manually from the Actions tab on main.
 
-1. Extract this archive.
-2. In your profile repository, replace the default README.md with the included README.md.
-3. Upload assets/banner.svg and assets/activity.svg with those exact paths.
-4. For automated statistics, add scripts/update_activity.py and .github/workflows/profile-activity.yml with the exact paths as well.
-5. If Actions is enabled for the repository, open Actions → Refresh profile activity and run the workflow. It is also scheduled to refresh daily. A bot commits the generated SVG; no personal access token is required.
-6. Review the resulting profile at https://github.com/azoakhil-ix.
+The Python script uses the temporary GitHub Actions token to read the contribution calendar and count language bytes from public repositories owned by azoakhil-ix. It skips forks and this profile. The initial snapshot uses the public GitHub calendar and REST language counts.
 
-The initial stats graphic intentionally shows that data has not yet been fetched. Language statistics are computed from public, owned, non-fork repositories, excluding the profile repository, using language bytes. The contribution heatmap uses GitHub's contribution calendar where accessible to the workflow token. If GitHub does not expose the calendar to the token, the graphic displays the verified language data and directs readers to GitHub's native contribution graph rather than making up activity.
-
-The script and workflow can be reviewed before you enable them. INSTALL.md is just this guide and does not need to be uploaded to the repository.
-
-No private credentials are included.
+Only assets/activity.svg is staged by the workflow. A failed API request leaves the previous graphic in Git. If publishing fails, check the run log, repository Actions permissions and branch rules. The workflow needs contents write access to push to main. No personal access token is required.
